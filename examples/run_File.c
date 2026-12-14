@@ -855,5 +855,32 @@ void file_sort()
     run_unmount();
 }
 
+/*
+    function:
+        电脑控制用：把索引号写进 index.txt（越界自动钳到 1..scanFileNum）
+    parameter:
+        index: 目标图片序号，从 1 开始
+*/
+void setFileIndex(int index)
+{
+    if(index < 1) index = 1;
+    if(scanFileNum > 0 && index > scanFileNum) index = scanFileNum;
+    setPathIndex(index);
+}
+
+/*
+    function:
+        电脑控制用：读当前 index.txt 的值
+    return:
+        当前索引号（1 开始）
+*/
+int getFileIndex(void)
+{
+    if(!isFileExist("index.txt")) {
+        setPathIndex(1);
+        return 1;
+    }
+    return getPathIndex();
+}
 
 
